@@ -1,81 +1,152 @@
 # 🌊 BlueSonar
 
-## Sistema inteligente de monitorización acústica submarina para entornos portuarios
+🇬🇧 English · 🇪🇸 [Español](README.es.md)
 
-> **Escuchar para proteger.**
+## Intelligent underwater acoustic monitoring system for port environments
+
+> **Listen to protect.**
 >
-> BlueSonar convierte el ruido submarino, invisible para la mayoría de nosotros, en datos que los puertos pueden medir, analizar y utilizar para tomar mejores decisiones.
+> BlueSonar turns underwater noise, invisible to most of us, into data that ports can measure, analyse and use to make better decisions.
 
 ---
 
 <p align="center">
-  <strong>MEDIR · ENTENDER · GESTIONAR · REDUCIR</strong>
+  <strong>MEASURE · UNDERSTAND · MANAGE · REDUCE</strong>
 </p>
 
 ---
 
-## 🎯 El problema
+## 🎯 The problem
 
-Los puertos monitorizan cada vez más variables: calidad del agua, calidad del aire, meteorología, tráfico marítimo, consumo energético...
+Ports monitor more and more variables: water quality, air quality, weather, maritime traffic, energy consumption...
 
-Sin embargo, existe una variable ambiental que permanece en gran medida invisible:
+However, there is one environmental variable that remains largely invisible:
 
-### 🔊 El ruido submarino
+### 🔊 Underwater noise
 
-Los motores, hélices, maniobras, dragados y otras actividades portuarias generan ruido bajo el agua.
+Engines, propellers, manoeuvres, dredging and other port activities generate noise under water.
 
-Este ruido puede afectar al comportamiento y al bienestar de la fauna marina, especialmente en entornos confinados como marinas deportivas y puertos pesqueros.
+This noise can affect the behaviour and welfare of marine wildlife, especially in confined environments such as marinas and fishing ports.
 
-El problema es sencillo:
+The problem is simple:
 
-> **No podemos reducir aquello que no medimos.**
+> **We cannot reduce what we do not measure.**
 
-BlueSonar nace para proporcionar esa capacidad de medición.
+BlueSonar was created to provide that measurement capability.
 
 ---
 
-# 💡 La solución
+# 💡 The solution
 
-BlueSonar es un sistema IoT de monitorización acústica submarina diseñado específicamente para entornos portuarios.
+BlueSonar is an IoT underwater acoustic monitoring system designed specifically for port environments.
 
-El sistema combina:
+The system combines:
 
-- 🎙️ Hidrófonos submarinos
-- ⚡ Electrónica y adquisición de señal
-- 🧠 Procesamiento digital de señal
-- 📡 Conectividad IoT
-- 🗄️ Almacenamiento de datos
-- 📊 Dashboard de monitorización
-- 🤖 Análisis inteligente de eventos
-- 🌐 Arquitectura modular y escalable
+- 🎙️ Underwater hydrophones
+- ⚡ Electronics and signal acquisition
+- 🧠 Digital signal processing
+- 📡 IoT connectivity
+- 🗄️ Data storage
+- 📊 Monitoring dashboard
+- 🤖 Intelligent event analysis
+- 🌐 Modular, scalable architecture
 
-### Arquitectura conceptual
+### Conceptual architecture
 
 ```text
-        🌊 ENTORNO SUBMARINO
+        🌊 UNDERWATER ENVIRONMENT
                  │
                  ▼
-          🎙️ HIDRÓFONO
+          🎙️ HYDROPHONE
                  │
                  ▼
-       ⚡ ADQUISICIÓN DE SEÑAL
+       ⚡ SIGNAL ACQUISITION
                  │
                  ▼
-       🧠 PROCESAMIENTO DIGITAL
+       🧠 DIGITAL PROCESSING
                  │
                  ▼
              📡 IoT
                  │
         ┌────────┴────────┐
         ▼                 ▼
-   🗄️ BASE DE DATOS     📊 DASHBOARD
+   🗄️ DATABASE         📊 DASHBOARD
         │                 │
         └────────┬────────┘
                  ▼
-       🔎 ANÁLISIS DE EVENTOS
+       🔎 EVENT ANALYSIS
                  │
                  ▼
-        🚦 ALERTAS / INDICADORES
+        🚦 ALERTS / INDICATORS
                  │
                  ▼
-       🌱 GESTIÓN AMBIENTAL
+       🌱 ENVIRONMENTAL MANAGEMENT
+```
+
+---
+
+# 🔧 Hardware
+
+The project is at the proof-of-concept stage (TRL 1–3). The table below lists what is known today. Items marked **TBD** have not been selected yet.
+
+### Available now
+
+| Item | Status | Notes |
+|---|---|---|
+| Raspberry Pi 5 (×1) | ✅ Available | Main computer for acquisition and processing. RAM size not yet recorded. Currently running QNX; to be reflashed with Raspberry Pi OS Lite (64-bit), see below. |
+| HiFiBerry Studio ADC XLR | ✅ Available | Audio ADC HAT for the Pi. 2 fully balanced inputs (XLR / 6.35 mm jack combo), 24-bit, 44.1–192 kHz, gain −12 to +32 dB, SNR 110 dB (typ.). Max input 4.2 Vrms balanced. **No phantom power**, so a hydrophone that needs supply power will need an external source. |
+| HiFiBerry Steel Case for XLR (Pi 5) | ✅ Available | Metal case for the Pi 5 + Studio ADC XLR; protects the board from XLR plugging stress. Not waterproof: it must sit in a sealed enclosure above the water. |
+| Arduino development boards | ✅ Available | Models and quantities not yet recorded. These will only be used if a specific need comes up (e.g. auxiliary sensors, watchdog, power control). |
+| 3D printer | ✅ Available | For prototype enclosures, mounts and mechanical parts. |
+| Basic lab equipment | ✅ Available | Bench power supplies and measurement equipment. |
+
+### Still to be selected
+
+| Item | Status |
+|---|---|
+| Hydrophone | TBD (largest expected share of the ~€3,000 materials budget). Must match the Studio ADC XLR input: balanced output preferred, and its own power if it is preamplified. |
+| Hydrophone preamplifier / power | TBD, depending on the hydrophone chosen |
+| Storage | TBD |
+| Power supply (mains or autonomous) | TBD, to be assessed at the pilot site |
+| Outdoor enclosure and mounting (marine-grade) | TBD |
+
+---
+
+# 🍓 Raspberry Pi OS setup
+
+Short guide to preparing the Raspberry Pi 5 with **Raspberry Pi OS Lite (64-bit)**. Use a **new microSD card** so the existing QNX card stays intact.
+
+1. **Flash the card.** Install [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on your computer. Choose *Raspberry Pi 5* → *Raspberry Pi OS (other)* → *Raspberry Pi OS Lite (64-bit)*, then select the microSD card.
+2. **Preset the configuration** in Imager's customisation step:
+   - Hostname: e.g. `bluesonar-01`
+   - Username and a strong password
+   - Wi-Fi network and country (skip if using Ethernet)
+   - Time zone: `Atlantic/Canary`, keyboard layout as needed
+   - Enable SSH (public-key authentication recommended)
+3. **First boot.** Insert the card, power the Pi with the official 27 W USB-C supply and wait a couple of minutes. Connect from your computer:
+   ```bash
+   ssh <user>@bluesonar-01.local
+   ```
+4. **Update the system:**
+   ```bash
+   sudo apt update && sudo apt full-upgrade -y
+   sudo reboot
+   ```
+5. **Check the time zone and clock:**
+   ```bash
+   timedatectl
+   # if needed:
+   sudo timedatectl set-timezone Atlantic/Canary
+   ```
+   Accurate time matters because every acoustic recording is timestamped.
+6. **Enable the HiFiBerry Studio ADC XLR.** The board has a HAT EEPROM and is usually detected automatically. If it does not appear, add this line to `/boot/firmware/config.txt` and reboot:
+   ```text
+   dtoverlay=hifiberry-adc
+   ```
+   Then check that it is listed as a capture device:
+   ```bash
+   arecord -l
+   ```
+7. **Optional:** run `sudo raspi-config` to review localisation and interface options.
+
+See the official [Raspberry Pi Imager documentation](https://www.raspberrypi.com/documentation/computers/imager.html) for details.
