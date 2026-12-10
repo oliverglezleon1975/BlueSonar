@@ -96,7 +96,6 @@ The project is at the proof-of-concept stage (TRL 1–3). The table below lists 
 | Raspberry Pi 5 (×1) | ✅ Available | Main computer for acquisition and processing. RAM size not yet recorded. Currently running QNX; to be reflashed with Raspberry Pi OS Lite (64-bit), see below. |
 | HiFiBerry Studio ADC XLR | ✅ Available | Audio ADC HAT for the Pi. 2 fully balanced inputs (XLR / 6.35 mm jack combo), 24-bit, 44.1–192 kHz, gain −12 to +32 dB, SNR 110 dB (typ.). Max input 4.2 Vrms balanced. **No phantom power**, so a hydrophone that needs supply power will need an external source. |
 | HiFiBerry Steel Case for XLR (Pi 5) | ✅ Available | Metal case for the Pi 5 + Studio ADC XLR; protects the board from XLR plugging stress. Not waterproof: it must sit in a sealed enclosure above the water. |
-| Arduino development boards | ✅ Available | Models and quantities not yet recorded. These will only be used if a specific need comes up (e.g. auxiliary sensors, watchdog, power control). |
 | 3D printer | ✅ Available | For prototype enclosures, mounts and mechanical parts. |
 | Basic lab equipment | ✅ Available | Bench power supplies and measurement equipment. |
 
